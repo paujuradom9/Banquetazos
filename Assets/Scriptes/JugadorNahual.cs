@@ -1,165 +1,96 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
+// Mismo movimiento que ControlBatman, pero con otros controles:
+// Flechas izquierda/derecha = moverse, Flecha arriba = saltar, Flecha abajo = agacharse,
+// Enter = golpe, Shift derecho = patada.
 [RequireComponent(typeof(CharacterController))]
 public class JugadorNahual : MonoBehaviour
 {
-    [Header("Movimiento en Z")]
-    [SerializeField] private float velocidadCaminar = 6f;
-    [SerializeField] private float velocidadSalto = 8f;
-    [SerializeField] private float gravedad = -20f;
-    [SerializeField] private bool invertirEjeZ = false;
+    public float velocidad = 4f;
+    public float fuerzaSalto = 7f;
+    public float gravedad = -20f;
 
-    [Header("Orientación / Giro")]
-    [SerializeField] private float anguloMirandoDerecha = 0f;
-    [SerializeField] private float anguloMirandoIzquierda = 180f;
+    [Tooltip("Rival con el que choca (si se deja vacío se busca a Batman).")]
+    public Transform rival;
+    public float distanciaMinimaRival = 1f;
 
-    [Header("Agacharse (opcional)")]
-    [SerializeField] private float alturaNormal = 2f;
-    [SerializeField] private float alturaAgachado = 1.1f;
+    private CharacterController cuerpo;
+    private Animator anim;
+    private float velocidadCaida;
 
-    [Header("Ataques")]
-    [SerializeField] private float duracionGolpe = 0.25f;
-    [SerializeField] private float duracionPatada = 0.35f;
-    [SerializeField] private GameObject hitboxGolpe;
-    [SerializeField] private GameObject hitboxPatada;
-
-    [Header("Animator (opcional)")]
-    [SerializeField] private Animator animator;
-
-    private CharacterController controller;
-    private Vector3 velocidadVertical;
-    private bool estaAgachado;
-    private bool estaAtacando;
-    private float temporizadorAtaque;
-    private int direccionMirada = 1;
-
-    private void Awake()
+    void Start()
     {
-        controller = GetComponent<CharacterController>();
+        cuerpo = GetComponent<CharacterController>();
+        anim = GetComponent<Animator>();
 
-        if (hitboxGolpe != null) hitboxGolpe.SetActive(false);
-        if (hitboxPatada != null) hitboxPatada.SetActive(false);
-        ActualizarAlturaAgachado(false);
-        AplicarRotacion();
-    }
-
-    private void Update()
-    {
-        bool enSuelo = controller.isGrounded;
-        if (enSuelo && velocidadVertical.y < 0f)
+        if (rival == null)
         {
-            velocidadVertical.y = -2f;
+            var batman = FindFirstObjectByType<ControlBatman>();
+            if (batman != null) rival = batman.transform;
         }
 
-        ManejarAtaques();
-
-        float entradaHorizontal = estaAtacando ? 0f : LeerFlechasHorizontales();
-        bool flechaArribaPresionada = Input.GetKeyDown(KeyCode.UpArrow);
-        bool flechaAbajoMantenida = Input.GetKey(KeyCode.DownArrow);
-
-        if (!estaAtacando)
+        // Nahual comparte el Animator Controller con Batman:
+        // activamos su propia capa para que use sus animaciones.
+        if (anim != null)
         {
-            estaAgachado = flechaAbajoMantenida && enSuelo;
-            ActualizarAlturaAgachado(estaAgachado);
-
-            if (entradaHorizontal > 0.01f)
-            {
-                direccionMirada = 1;
-                AplicarRotacion();
-            }
-            else if (entradaHorizontal < -0.01f)
-            {
-                direccionMirada = -1;
-                AplicarRotacion();
-            }
-
-            if (flechaArribaPresionada && enSuelo && !estaAgachado)
-            {
-                velocidadVertical.y = velocidadSalto;
-            }
-
-            if (Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter))
-            {
-                IniciarAtaque(esPatada: false);
-            }
-            else if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.RightShift))
-            {
-                IniciarAtaque(esPatada: true);
-            }
-        }
-
-        velocidadVertical.y += gravedad * Time.deltaTime;
-
-        float signoZ = invertirEjeZ ? -1f : 1f;
-        float velActualZ = estaAgachado ? 0f : entradaHorizontal * velocidadCaminar * signoZ;
-
-        Vector3 movimientoTotal = new Vector3(0f, velocidadVertical.y, velActualZ);
-        controller.Move(movimientoTotal * Time.deltaTime);
-
-        ActualizarAnimator(Mathf.Abs(velActualZ), enSuelo);
-    }
-
-    private float LeerFlechasHorizontales()
-    {
-        bool derecha = Input.GetKey(KeyCode.RightArrow);
-        bool izquierda = Input.GetKey(KeyCode.LeftArrow);
-
-        if (derecha && !izquierda) return 1f;
-        if (izquierda && !derecha) return -1f;
-        return 0f;
-    }
-
-    private void AplicarRotacion()
-    {
-        float anguloY = direccionMirada == 1 ? anguloMirandoDerecha : anguloMirandoIzquierda;
-        transform.rotation = Quaternion.Euler(0f, anguloY, 0f);
-    }
-
-    private void ActualizarAlturaAgachado(bool agachado)
-    {
-        controller.height = agachado ? alturaAgachado : alturaNormal;
-        controller.center = new Vector3(0f, controller.height * 0.5f, 0f);
-    }
-
-    private void IniciarAtaque(bool esPatada)
-    {
-        estaAtacando = true;
-
-        if (esPatada)
-        {
-            temporizadorAtaque = duracionPatada;
-            if (hitboxPatada != null) hitboxPatada.SetActive(true);
-            if (hitboxGolpe != null) hitboxGolpe.SetActive(false);
-            if (animator != null) animator.SetTrigger("Patada");
-        }
-        else
-        {
-            temporizadorAtaque = duracionGolpe;
-            if (hitboxGolpe != null) hitboxGolpe.SetActive(true);
-            if (hitboxPatada != null) hitboxPatada.SetActive(false);
-            if (animator != null) animator.SetTrigger("Golpe");
+            int capaNahual = anim.GetLayerIndex("nahual");
+            if (capaNahual >= 0) anim.SetLayerWeight(capaNahual, 1f);
         }
     }
 
-    private void ManejarAtaques()
+    void Update()
     {
-        if (!estaAtacando) return;
+        var teclado = Keyboard.current;
+        if (teclado == null) return;
 
-        temporizadorAtaque -= Time.deltaTime;
-        if (temporizadorAtaque <= 0f)
+        if (cuerpo.isGrounded && velocidadCaida < 0)
         {
-            estaAtacando = false;
-            if (hitboxGolpe != null) hitboxGolpe.SetActive(false);
-            if (hitboxPatada != null) hitboxPatada.SetActive(false);
+            velocidadCaida = -2f;
         }
-    }
 
-    private void ActualizarAnimator(float rapidezHorizontal, bool enSuelo)
-    {
-        if (animator == null) return;
+        bool agachado = teclado.downArrowKey.isPressed && cuerpo.isGrounded;
+        if (anim != null)
+        {
+            anim.SetBool("agachado", agachado);
+        }
 
-        animator.SetFloat("VelocidadX", rapidezHorizontal);
-        animator.SetBool("EnSuelo", enSuelo);
-        animator.SetBool("Agachado", estaAgachado);
+        float mover = 0f;
+        if (!agachado)
+        {
+            if (teclado.rightArrowKey.isPressed) mover = 1f;
+            if (teclado.leftArrowKey.isPressed) mover = -1f;
+        }
+
+        // Mismo eje y sentido que Batman: derecha = -Z, izquierda = +Z.
+        Vector3 direccion = new Vector3(0, 0, -mover * velocidad);
+        float pasoZ = LimiteLuchadores.LimitarAvanceZ(transform, rival, direccion.z * Time.deltaTime, distanciaMinimaRival);
+        cuerpo.Move(new Vector3(0, 0, pasoZ));
+
+        if (anim != null)
+        {
+            // Blend > 0 = camina hacia donde mira (walking), Blend < 0 = camina hacia atrás.
+            float haciaAdelante = Vector3.Dot(transform.forward, direccion.normalized);
+            anim.SetFloat("Blend", Mathf.Abs(haciaAdelante) < 0.01f ? 0f : Mathf.Sign(haciaAdelante));
+        }
+
+        if (teclado.upArrowKey.wasPressedThisFrame && !agachado)
+        {
+            velocidadCaida = fuerzaSalto;
+            if (anim != null) anim.SetTrigger("Jump");
+        }
+
+        if ((teclado.enterKey.wasPressedThisFrame || teclado.numpadEnterKey.wasPressedThisFrame) && anim != null)
+        {
+            anim.SetTrigger("punch");
+        }
+
+        if (teclado.rightShiftKey.wasPressedThisFrame && anim != null)
+        {
+            anim.SetTrigger("kick");
+        }
+
+        velocidadCaida += gravedad * Time.deltaTime;
+        cuerpo.Move(new Vector3(0, velocidadCaida, 0) * Time.deltaTime);
     }
 }

@@ -269,11 +269,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3dfb1be496a7ce46af5aed4c72625c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CamaraSeguir
-  objetivo: {fileID: 1997861337}
+  jugador1: {fileID: 1997861337}
+  jugador2: {fileID: 0}
+  margen: 1.5
+  distanciaMinima: 0
+  distanciaMaxima: 14
   suavizado: 6
-  seguirEnX: 0
-  seguirEnY: 0
-  seguirEnZ: 1
 --- !u!1001 &174085677
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -347,7 +348,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 9c18ec62acd2b7b43bcc7898e75691cc, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -17.666
+      value: -17.282
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 9c18ec62acd2b7b43bcc7898e75691cc, type: 3}
       propertyPath: m_LocalPosition.y
@@ -413,9 +414,6 @@ PrefabInstance:
       addedObject: {fileID: 185540765}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c18ec62acd2b7b43bcc7898e75691cc, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 185540764}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c18ec62acd2b7b43bcc7898e75691cc, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 185540766}
   m_SourcePrefab: {fileID: 100100000, guid: 9c18ec62acd2b7b43bcc7898e75691cc, type: 3}
 --- !u!1 &185540761 stripped
@@ -445,28 +443,6 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
---- !u!114 &185540764
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 185540761}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d2b1fcdbf65e40b4d8bc033f095a4588, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ControladorNahual
-  velocidadCaminar: 6
-  velocidadSalto: 8
-  gravedad: -20
-  alturaNormal: 2
-  alturaAgachado: 1.1
-  duracionGolpe: 0.25
-  duracionPatada: 0.35
-  hitboxGolpe: {fileID: 0}
-  hitboxPatada: {fileID: 0}
-  animator: {fileID: 0}
 --- !u!143 &185540765
 CharacterController:
   m_ObjectHideFlags: 0
@@ -504,19 +480,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 55d4625d43c4fe949a15042e12527c55, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JugadorNahual
-  velocidadCaminar: 6
-  velocidadSalto: 8
+  velocidad: 4
+  fuerzaSalto: 7
   gravedad: -20
-  invertirEjeZ: 0
-  anguloMirandoDerecha: 0
-  anguloMirandoIzquierda: 180
-  alturaNormal: 2
-  alturaAgachado: 1.1
-  duracionGolpe: 0.25
-  duracionPatada: 0.35
-  hitboxGolpe: {fileID: 0}
-  hitboxPatada: {fileID: 0}
-  animator: {fileID: 0}
 --- !u!1001 &237329836
 PrefabInstance:
   m_ObjectHideFlags: 0

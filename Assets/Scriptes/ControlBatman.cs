@@ -7,6 +7,10 @@ public class ControlBatman : MonoBehaviour
     public float fuerzaSalto = 7f;
     public float gravedad = -20f;
 
+    [Tooltip("Rival con el que choca (si se deja vacío se busca a Nahual).")]
+    public Transform rival;
+    public float distanciaMinimaRival = 1f;
+
     private CharacterController cuerpo;
     private Animator anim;
     private float velocidadCaida;
@@ -15,6 +19,12 @@ public class ControlBatman : MonoBehaviour
     {
         cuerpo = GetComponent<CharacterController>();
         anim = GetComponent<Animator>();
+
+        if (rival == null)
+        {
+            var nahual = FindFirstObjectByType<JugadorNahual>();
+            if (nahual != null) rival = nahual.transform;
+        }
     }
 
     void Update()
@@ -41,7 +51,8 @@ public class ControlBatman : MonoBehaviour
         }
 
         Vector3 direccion = new Vector3(0, 0, -mover * velocidad);
-        cuerpo.Move(direccion * Time.deltaTime);
+        float pasoZ = LimiteLuchadores.LimitarAvanceZ(transform, rival, direccion.z * Time.deltaTime, distanciaMinimaRival);
+        cuerpo.Move(new Vector3(0, 0, pasoZ));
 
         if (anim != null)
         {
