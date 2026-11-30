@@ -387,8 +387,20 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 9c18ec62acd2b7b43bcc7898e75691cc, type: 3}
       propertyPath: m_Name
-      value: T-Pose
+      value: nahual T
       objectReference: {fileID: 0}
+    - target: {fileID: 6555977420777577732, guid: 9c18ec62acd2b7b43bcc7898e75691cc, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 98001830f7e303b4d96fbd57b8b5e834, type: 2}
+    - target: {fileID: 6801962877895814268, guid: 9c18ec62acd2b7b43bcc7898e75691cc, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 98001830f7e303b4d96fbd57b8b5e834, type: 2}
+    - target: {fileID: 7628929059944290398, guid: 9c18ec62acd2b7b43bcc7898e75691cc, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 98001830f7e303b4d96fbd57b8b5e834, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -396,6 +408,15 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c18ec62acd2b7b43bcc7898e75691cc, type: 3}
       insertIndex: -1
       addedObject: {fileID: 185540762}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c18ec62acd2b7b43bcc7898e75691cc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 185540765}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c18ec62acd2b7b43bcc7898e75691cc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 185540764}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 9c18ec62acd2b7b43bcc7898e75691cc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 185540766}
   m_SourcePrefab: {fileID: 100100000, guid: 9c18ec62acd2b7b43bcc7898e75691cc, type: 3}
 --- !u!1 &185540761 stripped
 GameObject:
@@ -412,7 +433,7 @@ Animator:
   m_GameObject: {fileID: 185540761}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 9fbfe6c5491144a42bc11cc61b9979ed, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -424,6 +445,78 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &185540764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 185540761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d2b1fcdbf65e40b4d8bc033f095a4588, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ControladorNahual
+  velocidadCaminar: 6
+  velocidadSalto: 8
+  gravedad: -20
+  alturaNormal: 2
+  alturaAgachado: 1.1
+  duracionGolpe: 0.25
+  duracionPatada: 0.35
+  hitboxGolpe: {fileID: 0}
+  hitboxPatada: {fileID: 0}
+  animator: {fileID: 0}
+--- !u!143 &185540765
+CharacterController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 185540761}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Height: 2
+  m_Radius: 0.5
+  m_SlopeLimit: 45
+  m_StepOffset: 0.3
+  m_SkinWidth: 0.08
+  m_MinMoveDistance: 0.001
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &185540766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 185540761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55d4625d43c4fe949a15042e12527c55, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JugadorNahual
+  velocidadCaminar: 6
+  velocidadSalto: 8
+  gravedad: -20
+  invertirEjeZ: 0
+  anguloMirandoDerecha: 0
+  anguloMirandoIzquierda: 180
+  alturaNormal: 2
+  alturaAgachado: 1.1
+  duracionGolpe: 0.25
+  duracionPatada: 0.35
+  hitboxGolpe: {fileID: 0}
+  hitboxPatada: {fileID: 0}
+  animator: {fileID: 0}
 --- !u!1 &248711556 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6087855639543762777, guid: f0f15213035ebbb42add6cc9c6e760c2, type: 3}
